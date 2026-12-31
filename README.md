@@ -126,6 +126,7 @@ Backends, databases, PHP, Docker, bots — anything that needs a running server.
 | [FadeHost](https://fadehost.com/app-hosting/) | Discord and Telegram bot and app hosting with GitHub deploy. | 256 MB app, runs around the clock, web address sleeps when idle, no card. |
 | [Fenix Web Server](https://fenixwebserver.com) | Local-to-public. | Unlimited hosts. |
 | [Firebase](https://firebase.google.com) | Host web apps and connect them to a database. | 10 GB transfer. |
+| [Fly.io](https://fly.io) | Run Docker containers and full-stack apps on VMs. | $5 of usage/mo, 3 Machines, 3 Sprites, 1 user. Card required. |
 | [FreeFlarum](https://freeflarum.com) | Forum hosting. | 250 users. |
 | [Freehostia](https://freehostia.com) | cPanel hosting. | 250 MB storage. |
 | [FreeHostingNoAds](https://freehostingnoads.net) | PHP hosting. | Unlimited bandwidth. |
