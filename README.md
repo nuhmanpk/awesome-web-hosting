@@ -203,6 +203,7 @@ Visual site and app builders with hosting included.
 | [AgencyX](https://agencyx.dev/pricing) | Website builder and host for small businesses: edit by clicking, with an AI assistant, or from an AI agent over MCP. | 1 editor, 10 pages, 10 blog posts and 250 MB storage on an AgencyX address with a badge; no card required. Custom domains are paid. |
 | [Anvil](https://anvil.works/pricing) | Build Python web apps with a visual editor. | Unlimited cloud-hosted apps with Anvil branding. |
 | [Appsmith](https://www.appsmith.com/pricing) | Build internal tools connected to databases and APIs. | Up to 5 cloud users and 5 workspaces. |
+| [Automatio](https://automatio.ai) | AI agent that builds a website or web app from a plain-language description and publishes it on an automatio.site address. | 1 published site, 100 MB; 1,000 one-time credits to build it, no card. Custom domains and databases need a paid plan. |
 | [Benchlight](https://benchlight.dev) | Website builder and host for small businesses; also works from Claude. | 1 site up to 10 MB on a benchlight.page address with a small credit, no card. Custom domains are paid. |
 | [Bubble](https://bubble.io) | No-code app builder. | Unlimited apps. |
 | [Carrd](https://carrd.co) | Build responsive one-page sites. | Up to 3 sites per account. Custom domains require Pro. |
