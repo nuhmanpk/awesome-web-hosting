@@ -6,9 +6,9 @@
 
 **Live reachability check for every service in [Free Web Hosting Gems](README.md).**
 
-![Reachable](https://img.shields.io/badge/Reachable-98%25-2ea44f?style=for-the-badge) ![Services](https://img.shields.io/badge/Services-122-0366d6?style=for-the-badge)
+![Reachable](https://img.shields.io/badge/Reachable-98%25-2ea44f?style=for-the-badge) ![Services](https://img.shields.io/badge/Services-123-0366d6?style=for-the-badge)
 
-🕒 Last checked **2026-12-31 07:51 UTC** · [← Back to the list](README.md)
+🕒 Last checked **2026-12-31 17:35 UTC** · [← Back to the list](README.md)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 | 🟢 Online | 🟡 Redirect | 🛡️ Blocked | 🔴 Offline | ⚠️ Error | ⏱️ Timeout | ❔ Unknown |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **116** | **0** | **3** | **0** | **3** | **0** | **0** |
+| **118** | **0** | **3** | **0** | **2** | **0** | **0** |
 
 ## 🚨 Needs Attention
 
@@ -31,7 +31,6 @@ These services did not return a clean response. Please verify before relying on 
 | [Vultr](https://vultr.com) | ☁️ VPS & Cloud Infrastructure | 🛡️ Blocked | `403` | Site is up but refused the automated check (bot protection). |
 | [Drive to Web](https://drv.tw) | 🌐 Static Site Hosting | ⚠️ Error | `000` | Could not connect (DNS, TLS or network failure), twice. Domain may be dead. |
 | [Fenix Web Server](https://fenixwebserver.com) | 🔧 Full-Stack Platforms | ⚠️ Error | `000` | Could not connect (DNS, TLS or network failure), twice. Domain may be dead. |
-| [Raven Host](https://ravenhost.space) | 🔧 Full-Stack Platforms | ⚠️ Error | `000` | Could not connect (DNS, TLS or network failure), twice. Domain may be dead. |
 
 ## 🗂️ By Category
 
@@ -83,7 +82,7 @@ These services did not return a clean response. Please verify before relying on 
 </details>
 
 <details>
-<summary><b>🔧 Full-Stack Platforms</b> — ⚠️ 39/42 online</summary>
+<summary><b>🔧 Full-Stack Platforms</b> — ⚠️ 41/43 online</summary>
 
 | Service | Status | HTTP |
 |---|---|:---:|
@@ -103,6 +102,7 @@ These services did not return a clean response. Please verify before relying on 
 | [FadeHost](https://fadehost.com/app-hosting/) | 🟢 Online | `200` |
 | [Fenix Web Server](https://fenixwebserver.com) | ⚠️ Error | `000` |
 | [Firebase](https://firebase.google.com) | 🟢 Online | `200` |
+| [Fly.io](https://fly.io) | 🟢 Online | `200` |
 | [FreeFlarum](https://freeflarum.com) | 🟢 Online | `200` |
 | [Freehostia](https://freehostia.com) | 🟢 Online | `200` |
 | [FreeHostingNoAds](https://freehostingnoads.net) | 🟢 Online | `200` |
@@ -119,7 +119,7 @@ These services did not return a clean response. Please verify before relying on 
 | [Prisma](https://www.prisma.io/) | 🟢 Online | `200` |
 | [PythonAnywhere](https://www.pythonanywhere.com/pricing/) | 🟢 Online | `200` |
 | [Qoddi](https://qoddi.com) | 🟢 Online | `200` |
-| [Raven Host](https://ravenhost.space) | ⚠️ Error | `000` |
+| [Raven Host](https://ravenhost.space) | 🟢 Online | `200` |
 | [Render](https://render.com) | 🟢 Online | `200` |
 | [shinyapps.io](https://www.shinyapps.io/) | 🟢 Online | `200` |
 | [SnapDeploy](https://snapdeploy.dev) | 🟢 Online | `200` |
