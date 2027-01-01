@@ -219,6 +219,7 @@ Visual site and app builders with hosting included.
 | [Webflow](https://webflow.com/pricing) | Design and host sites with a visual editor. | 2 static pages on a webflow.io subdomain, 1 GB bandwidth and 50 form submissions. |
 | [Wix](https://wix.com) | Drag-drop builder. | 500 MB storage. |
 | [WordPress.com](https://wordpress.com/support/space-upgrade/) | Hosted WordPress sites and blogs. | 1 GB of storage for a new free site. |
+| [Zonu Builder](https://nic.zonu.org/) | Visual block-based site builder and hosting integrated with the nic.zonu.org subdomain registry (builtwith.zonu.org or custom domain). | 3 hosted sites, unlimited pages, 20 blocks, 50 MB storage, custom domains included, plus 3 free subdomains (zonu.org, lo.mk, 0484848.xyz, 4242000.xyz) with DNS/DDNS/API and auto TLS; no card required. |
 
 <div align="right"><a href="#top">↑ Back to top</a></div>
 
