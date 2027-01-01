@@ -114,6 +114,7 @@ Backends, databases, PHP, Docker, bots — anything that needs a running server.
 | [AlwaysData](https://www.alwaysdata.com) | Multi-language hosting. | 1 GB storage. |
 | [AwardSpace](https://www.awardspace.com) | PHP/MySQL hosting. | 1 GB storage. |
 | [Back4app](https://www.back4app.com/pricing/backend-as-a-service) | Managed Parse backend with APIs and file storage. | 25,000 requests, 250 MB database, 1 GB files and 1 GB transfer. |
+| [Beep](https://usebeep.dev) | Deploys web services from Git. | 200 compute hours/month, 0.25 shared vCPU, 512 MB RAM, 5 GB temporary storage, 2 custom domains, no card. Web services only. Sleeps after 5 min idle. |
 | [blitz.cloud](https://blitz.cloud) | Docker, GitHub and App Store deploys, hosted in the EU. | 5 apps, 512 MB RAM, 10 GB storage, 1 database with nightly backups, no card, sleeps after 30 min idle. |
 | [Bot-Hosting.net](https://bot-hosting.net) | Bot, app, website and database hosting with GitHub deploy, hosted in the EU. | 1 deployment (bot, app or database), 256 MB RAM, 512 MB storage, no card, no sleep. One click every 4 days keeps it alive, nothing is deleted if you miss it. |
 | [Bothosting](https://bothosting.dev) | Managed hosting for Discord, Telegram, WhatsApp, and Slack bots, static sites, Node.js, Python, Docker apps, and databases with GitHub App deploys, PR previews, CLI, and Agent MCP. | Spark: 1 deploy, 256 MB RAM, 512 MB disk, 25% CPU, custom domain with HTTPS, public/private GitHub deploys, no card. Keep active by signing in once every 7 days. |
