@@ -6,9 +6,9 @@
 
 **Live reachability check for every service in [Free Web Hosting Gems](README.md).**
 
-![Reachable](https://img.shields.io/badge/Reachable-98%25-2ea44f?style=for-the-badge) ![Services](https://img.shields.io/badge/Services-124-0366d6?style=for-the-badge)
+![Reachable](https://img.shields.io/badge/Reachable-98%25-2ea44f?style=for-the-badge) ![Services](https://img.shields.io/badge/Services-125-0366d6?style=for-the-badge)
 
-🕒 Last checked **2027-01-01 15:16 UTC** · [← Back to the list](README.md)
+🕒 Last checked **2027-01-01 18:23 UTC** · [← Back to the list](README.md)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 | 🟢 Online | 🟡 Redirect | 🛡️ Blocked | 🔴 Offline | ⚠️ Error | ⏱️ Timeout | ❔ Unknown |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **118** | **0** | **4** | **0** | **2** | **0** | **0** |
+| **120** | **0** | **3** | **0** | **2** | **0** | **0** |
 
 ## 🚨 Needs Attention
 
@@ -26,7 +26,6 @@ These services did not return a clean response. Please verify before relying on 
 
 | Service | Category | Status | HTTP | What it means |
 |---|---|---|:---:|---|
-| [Bot-Hosting.net](https://bot-hosting.net) | 🔧 Full-Stack Platforms | 🛡️ Blocked | `429` | Site is up but refused the automated check (bot protection). |
 | [Cloady](https://cloady.com) | 🔧 Full-Stack Platforms | 🛡️ Blocked | `403` | Site is up but refused the automated check (bot protection). |
 | [Oracle Cloud](https://oracle.com/cloud) | ☁️ VPS & Cloud Infrastructure | 🛡️ Blocked | `403` | Site is up but refused the automated check (bot protection). |
 | [Vultr](https://vultr.com) | ☁️ VPS & Cloud Infrastructure | 🛡️ Blocked | `403` | Site is up but refused the automated check (bot protection). |
@@ -83,7 +82,7 @@ These services did not return a clean response. Please verify before relying on 
 </details>
 
 <details>
-<summary><b>🔧 Full-Stack Platforms</b> — ⚠️ 41/44 online</summary>
+<summary><b>🔧 Full-Stack Platforms</b> — ⚠️ 42/44 online</summary>
 
 | Service | Status | HTTP |
 |---|---|:---:|
@@ -93,7 +92,7 @@ These services did not return a clean response. Please verify before relying on 
 | [Back4app](https://www.back4app.com/pricing/backend-as-a-service) | 🟢 Online | `200` |
 | [Beep](https://usebeep.dev) | 🟢 Online | `200` |
 | [blitz.cloud](https://blitz.cloud) | 🟢 Online | `200` |
-| [Bot-Hosting.net](https://bot-hosting.net) | 🛡️ Blocked | `429` |
+| [Bot-Hosting.net](https://bot-hosting.net) | 🟢 Online | `200` |
 | [Bothosting](https://bothosting.dev) | 🟢 Online | `200` |
 | [Cloady](https://cloady.com) | 🛡️ Blocked | `403` |
 | [Convex](https://www.convex.dev/pricing) | 🟢 Online | `200` |
@@ -166,7 +165,7 @@ These services did not return a clean response. Please verify before relying on 
 </details>
 
 <details>
-<summary><b>🎨 No-Code & Low-Code Builders</b> — ✅ 17/17 online</summary>
+<summary><b>🎨 No-Code & Low-Code Builders</b> — ✅ 18/18 online</summary>
 
 | Service | Status | HTTP |
 |---|---|:---:|
@@ -187,6 +186,7 @@ These services did not return a clean response. Please verify before relying on 
 | [Webflow](https://webflow.com/pricing) | 🟢 Online | `200` |
 | [Wix](https://wix.com) | 🟢 Online | `200` |
 | [WordPress.com](https://wordpress.com/support/space-upgrade/) | 🟢 Online | `200` |
+| [Zonu Builder](https://nic.zonu.org/) | 🟢 Online | `200` |
 
 </details>
 
