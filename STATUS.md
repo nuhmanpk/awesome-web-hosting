@@ -6,9 +6,9 @@
 
 **Live reachability check for every service in [Free Web Hosting Gems](README.md).**
 
-![Reachable](https://img.shields.io/badge/Reachable-98%25-2ea44f?style=for-the-badge) ![Services](https://img.shields.io/badge/Services-123-0366d6?style=for-the-badge)
+![Reachable](https://img.shields.io/badge/Reachable-98%25-2ea44f?style=for-the-badge) ![Services](https://img.shields.io/badge/Services-124-0366d6?style=for-the-badge)
 
-🕒 Last checked **2027-01-01 14:28 UTC** · [← Back to the list](README.md)
+🕒 Last checked **2027-01-01 15:16 UTC** · [← Back to the list](README.md)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 | 🟢 Online | 🟡 Redirect | 🛡️ Blocked | 🔴 Offline | ⚠️ Error | ⏱️ Timeout | ❔ Unknown |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **118** | **0** | **3** | **0** | **2** | **0** | **0** |
+| **118** | **0** | **4** | **0** | **2** | **0** | **0** |
 
 ## 🚨 Needs Attention
 
@@ -26,6 +26,7 @@ These services did not return a clean response. Please verify before relying on 
 
 | Service | Category | Status | HTTP | What it means |
 |---|---|---|:---:|---|
+| [Bot-Hosting.net](https://bot-hosting.net) | 🔧 Full-Stack Platforms | 🛡️ Blocked | `429` | Site is up but refused the automated check (bot protection). |
 | [Cloady](https://cloady.com) | 🔧 Full-Stack Platforms | 🛡️ Blocked | `403` | Site is up but refused the automated check (bot protection). |
 | [Oracle Cloud](https://oracle.com/cloud) | ☁️ VPS & Cloud Infrastructure | 🛡️ Blocked | `403` | Site is up but refused the automated check (bot protection). |
 | [Vultr](https://vultr.com) | ☁️ VPS & Cloud Infrastructure | 🛡️ Blocked | `403` | Site is up but refused the automated check (bot protection). |
@@ -82,7 +83,7 @@ These services did not return a clean response. Please verify before relying on 
 </details>
 
 <details>
-<summary><b>🔧 Full-Stack Platforms</b> — ⚠️ 41/43 online</summary>
+<summary><b>🔧 Full-Stack Platforms</b> — ⚠️ 41/44 online</summary>
 
 | Service | Status | HTTP |
 |---|---|:---:|
@@ -90,8 +91,9 @@ These services did not return a clean response. Please verify before relying on 
 | [AlwaysData](https://www.alwaysdata.com) | 🟢 Online | `200` |
 | [AwardSpace](https://www.awardspace.com) | 🟢 Online | `200` |
 | [Back4app](https://www.back4app.com/pricing/backend-as-a-service) | 🟢 Online | `200` |
+| [Beep](https://usebeep.dev) | 🟢 Online | `200` |
 | [blitz.cloud](https://blitz.cloud) | 🟢 Online | `200` |
-| [Bot-Hosting.net](https://bot-hosting.net) | 🟢 Online | `200` |
+| [Bot-Hosting.net](https://bot-hosting.net) | 🛡️ Blocked | `429` |
 | [Bothosting](https://bothosting.dev) | 🟢 Online | `200` |
 | [Cloady](https://cloady.com) | 🛡️ Blocked | `403` |
 | [Convex](https://www.convex.dev/pricing) | 🟢 Online | `200` |
