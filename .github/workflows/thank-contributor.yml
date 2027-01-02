@@ -1,0 +1,66 @@
+name: Thank Contributor
+
+# pull_request_target gives pull requests from forks a token that can comment.
+# Never check out or run code from the pull request in this workflow.
+on:
+  pull_request_target:
+    types:
+      - closed
+    branches:
+      - main
+
+permissions:
+  pull-requests: write
+
+jobs:
+  thank:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.user.type != 'Bot' &&
+      github.event.pull_request.author_association != 'OWNER'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Comment with links to the provider cards
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const site = "https://nuhmanpk.github.io/awesome-web-hosting/";
+            const pr = context.payload.pull_request;
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              ...context.repo, pull_number: pr.number, per_page: 100
+            });
+            const patch = files.find(file => file.filename === "README.md")?.patch || "";
+
+            // Keep in sync with slug() in assets/site.js.
+            const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            const rows = sign => patch.split("\n")
+              .filter(line => line.startsWith(sign))
+              .map(line => line.slice(1).match(/^\|\s*\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)\s*\|/))
+              .filter(Boolean)
+              .map(([, name, url]) => ({name, url}));
+
+            const before = rows("-");
+            const existed = row => before.some(old => old.name === row.name || old.url === row.url);
+            const link = row => `**[${row.name}](${site}#${slug(row.name)})**`;
+            const added = rows("+").filter(row => !existed(row));
+            const updated = rows("+").filter(existed);
+
+            const lines = [`Thank you for contributing, @${pr.user.login}! 🎉`, ""];
+            if (added.length) lines.push(`Now in the directory: ${added.map(link).join(", ")}`, "");
+            if (updated.length) lines.push(`Updated in the directory: ${updated.map(link).join(", ")}`, "");
+            if (added.length || updated.length) {
+              lines.push("The link opens the card directly, so feel free to share it. The site can take a few minutes to update.");
+            } else {
+              lines.push(`Your change is merged. See the directory at ${site}`);
+            }
+
+            if (added.length) {
+              // build-pages.yml posts that follow-up.
+              lines.push("", "We are also building a page for it, and will comment here when it is live.");
+            }
+
+            await github.rest.issues.createComment({
+              ...context.repo, issue_number: pr.number, body: lines.join("\n")
+            });

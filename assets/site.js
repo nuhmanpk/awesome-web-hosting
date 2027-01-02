@@ -8,6 +8,7 @@ const categories = {
   'No-Code & Low-Code Builders': ['No-code', 'blocks'],
   'Indie & Hobby Projects': ['Indie & Hobby', 'flask-conical']
 };
+const indieGroup = 'Indie & Hobby Projects';
 const providers = [];
 const checks = new Map();
 const search = $('input[type=search]');
@@ -78,10 +79,40 @@ function addFilter(group) {
     category = group;
     if (!group) setRecent(false);
     render();
+    if (group === indieGroup) inviteIndie();
   };
   if (group) $('#filters').append(button);
   else recent.before(button);
 }
+
+let toastTimer;
+function showToast(message) {
+  const toast = $('#toast');
+  toast.textContent = message;
+  // A popover can appear above the open comparison dialog.
+  toast.hidePopover();
+  toast.showPopover();
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.hidePopover();
+    toast.textContent = '';
+  }, 2000);
+}
+
+async function copyLink(hash) {
+  const address = location.href.split('#')[0] + '#' + hash;
+  try {
+    await navigator.clipboard.writeText(address);
+  } catch {
+    prompt('Copy this link', address);
+    return false;
+  }
+  showToast('Copied to clipboard');
+  return true;
+}
+
+const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const isLinked = provider => '#' + slug(provider.name) === location.hash;
 
 function providerLogo(name, url) {
   const logo = element('span', name[0], 'logo');
@@ -92,14 +123,18 @@ function providerLogo(name, url) {
   image.loading = 'lazy';
   image.decoding = 'async';
   image.referrerPolicy = 'no-referrer';
-  image.onload = () => {
-    logo.classList.add('loaded');
-    logo.replaceChildren(image);
-  };
-  image.onerror = () => {
+  const useFallback = () => {
+    image.onload = show;
     image.onerror = () => image.remove();
     image.src = 'https://icons.duckduckgo.com/ip3/' + host + '.ico';
   };
+  const show = () => {
+    logo.classList.add('loaded');
+    logo.replaceChildren(image);
+  };
+  // Google answers unknown sites with a 16px globe, which still fires load.
+  image.onload = () => image.naturalWidth > 16 ? show() : useFallback();
+  image.onerror = useFallback;
   image.src = 'https://www.google.com/s2/favicons?domain=' + host + '&sz=64';
   logo.append(image);
   return logo;
@@ -138,7 +173,22 @@ $('#clearCompare').onclick = () => {
   $('h2').focus({preventScroll: true});
 };
 
-$('#compareNow').onclick = () => {
+$('#shareCompare').onclick = () => copyLink('compare=' + [...selected.values()].map(p => slug(p.name)).join(','));
+
+// Open links such as #compare=fly-io,render with up to three providers.
+function openSharedComparison() {
+  const names = location.hash.match(/^#compare=([a-z0-9,-]+)$/)?.[1].split(',');
+  if (!names) return;
+  const matches = [...new Set(names)].map(name => providers.find(p => slug(p.name) === name)).filter(Boolean).slice(0, 3);
+  if (matches.length < 2) return;
+  selected.clear();
+  for (const provider of matches) selected.set(provider.url, provider);
+  updateComparison();
+  openComparison();
+}
+
+$('#compareNow').onclick = openComparison;
+function openComparison() {
   const table = $('#comparison table');
   table.replaceChildren();
   table.style.setProperty('--columns', selected.size);
@@ -171,20 +221,22 @@ $('#compareNow').onclick = () => {
     row.append(heading);
     for (const provider of selected.values()) row.insertCell().textContent = value(provider);
   }
-  $('#comparison').showModal();
+  if (!$('#comparison').open) $('#comparison').showModal();
   $('.matrix').scrollTo(0, 0);
-};
+}
 
 function makeCard(provider, showStatus) {
   const {name, url, group, description, tier} = provider;
   const card = element('article', '');
+  if (isLinked(provider)) {
+    card.classList.add('linked');
+    card.tabIndex = -1;
+  }
   const head = element('div', '', 'head');
   const logo = providerLogo(name, url);
+  // The title link covers the whole card, see article h3 a:after.
   const link = element('a', name);
-  link.href = url;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.insertAdjacentHTML('beforeend', icon('arrow-up-right'));
+  link.href = 'host/' + slug(name) + '/';
   const title = element('h3', '');
   title.append(link);
   const save = element('button', '');
@@ -198,7 +250,16 @@ function makeCard(provider, showStatus) {
     if (location.hash === '#saved') render();
     else save.setAttribute('aria-pressed', saved.has(url));
   };
-  head.append(logo, title, save);
+  const share = element('button', '', 'share');
+  share.innerHTML = icon('share');
+  share.title = 'Share this card';
+  share.setAttribute('aria-label', 'Share ' + name);
+  share.onclick = async () => {
+    if (!await copyLink(slug(name))) return;
+    share.innerHTML = icon('check');
+    setTimeout(() => { share.innerHTML = icon('share'); }, 2000);
+  };
+  head.append(logo, title, share, save);
   const details = element('div', '', 'details');
   details.append(element('p', description));
   const offer = element('div', '', 'tier');
@@ -291,6 +352,8 @@ function renderOptions() {
   }
 }
 
+const needsNoCard = provider => /\bno (?:account or )?(?:credit )?card\b/i.test(provider.tier);
+
 function render() {
   const mode = ['#status', '#saved'].includes(location.hash) ? location.hash : '#directory';
   for (const link of document.querySelectorAll('nav a')) {
@@ -313,7 +376,7 @@ function render() {
     (!isRecent() || p.added >= recentSince) &&
     (!recommended || recommended.includes(p.url)) &&
     (!onlineOnly || checks.get(p.url)?.status === 'Online') &&
-    (!cardlessOnly || /\bno (?:account or )?(?:credit )?card\b/i.test(p.tier)) &&
+    (!cardlessOnly || needsNoCard(p)) &&
     terms.every(term => p.keywords.includes(term))
   );
   const sort = sortBy.value;
@@ -368,7 +431,21 @@ $('#empty button').onclick = () => {
   location.hash = 'directory';
   reset();
 };
-window.onhashchange = reset;
+window.onhashchange = () => {
+  $('#comparison').close();
+  reset();
+  focusLinked();
+  openSharedComparison();
+};
+$('#noCard').onclick = () => {
+  // replaceState skips hashchange, which would clear the filter again.
+  history.replaceState(null, '', '#directory');
+  reset();
+  $('#cardless').checked = true;
+  render();
+  $('h2').focus({preventScroll: true});
+  $('h2').scrollIntoView({block: 'start'});
+};
 $('.skip').onclick = event => {
   event.preventDefault();
   $('#browse').focus();
@@ -401,15 +478,21 @@ let visibleProviders = [];
 const navigatorPanel = $('#navigator');
 const scrollControl = $('#navigator input');
 let idleTimer;
+let lastScroll = window.scrollY;
 function wakeNavigator() {
   navigatorPanel.classList.remove('idle');
   clearTimeout(idleTimer);
   idleTimer = setTimeout(() => navigatorPanel.classList.add('idle'), 3000);
 }
-for (const event of ['pointermove', 'pointerdown', 'pointerup', 'keydown', 'scroll']) {
-  window.addEventListener(event, wakeNavigator, {passive: true});
+// On phones the panel overlaps cards, so only show it when scrolling back up.
+const onPhone = matchMedia('(max-width: 760px)');
+for (const name of ['pointermove', 'pointerdown', 'pointerup', 'keydown', 'scroll']) {
+  window.addEventListener(name, event => {
+    if (!onPhone.matches || navigatorPanel.contains(event.target)) wakeNavigator();
+  }, {passive: true});
 }
-wakeNavigator();
+if (onPhone.matches) navigatorPanel.classList.add('idle');
+else wakeNavigator();
 const scrollDistance = () => document.documentElement.scrollHeight - window.innerHeight;
 function updateNavigator() {
   const distance = scrollDistance();
@@ -420,12 +503,48 @@ function updateNavigator() {
   scrollControl.value = position;
   scrollControl.setAttribute('aria-valuetext', Math.round(position / 10) + '%');
 }
-window.addEventListener('scroll', updateNavigator, {passive: true});
+// Tag the balloon with the provider nearest the middle of the screen.
+let tagTimer;
+function showPassing() {
+  const middle = window.innerHeight / 2;
+  let nearest;
+  let shortest = Infinity;
+  for (const card of document.querySelectorAll('#results article')) {
+    const {top, bottom} = card.getBoundingClientRect();
+    const gap = Math.max(top - middle, middle - bottom, 0);
+    if (gap < shortest) [nearest, shortest] = [card, gap];
+  }
+  const tag = $('#passing');
+  clearTimeout(tagTimer);
+  // Nothing to name until the first card reaches the middle.
+  const first = $('#results article');
+  if (!first || first.getBoundingClientRect().top > middle) return tag.classList.remove('show');
+  tag.textContent = nearest.querySelector('h3').textContent;
+  const balloon = 38;
+  const travel = scrollControl.offsetHeight - balloon;
+  tag.style.top = scrollControl.offsetTop + balloon / 2 + travel * scrollControl.value / 1000 + 'px';
+  tag.classList.add('show');
+  tagTimer = setTimeout(() => tag.classList.remove('show'), 1200);
+}
+window.addEventListener('scroll', () => {
+  const rising = window.scrollY < lastScroll;
+  navigatorPanel.classList.toggle('rising', rising);
+  if (onPhone.matches) {
+    if (rising) wakeNavigator();
+    else if (document.activeElement !== scrollControl) navigatorPanel.classList.add('idle');
+  }
+  lastScroll = window.scrollY;
+  updateNavigator();
+  showPassing();
+}, {passive: true});
+window.addEventListener('scrollend', () => navigatorPanel.classList.remove('rising'));
 window.addEventListener('resize', updateNavigator);
 scrollControl.oninput = () => window.scrollTo(0, scrollDistance() * scrollControl.valueAsNumber / 1000);
 $('#top').onclick = () => {
-  window.scrollTo(0, 0);
-  search.focus({preventScroll: true});
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({top: 0, behavior: calm ? 'auto' : 'smooth'});
+  // Focusing the field on a touch screen would open the keyboard.
+  if (!matchMedia('(pointer: coarse)').matches) search.focus({preventScroll: true});
 };
 
 // Prefer literal matches, then ordered letters ending earliest.
@@ -441,6 +560,18 @@ function matchScore(name, query) {
   }
   return 100 + cursor;
 }
+function focusCard(index) {
+  const card = $('#results').querySelectorAll('article')[index];
+  card.scrollIntoView({block: 'center'});
+  card.querySelector('a').focus({preventScroll: true});
+}
+// Open links such as #fly-io on the matching card.
+function focusLinked() {
+  const card = $('.linked');
+  if (!card) return;
+  card.scrollIntoView({block: 'center'});
+  card.focus({preventScroll: true});
+}
 function findMatches() {
   const query = $('#jumpSearch').value.trim().toLowerCase();
   const matches = visibleProviders.map((p, index) => ({index, name: p.name, score: matchScore(p.name, query)}))
@@ -451,9 +582,7 @@ function findMatches() {
     const button = element('button', name);
     button.onclick = () => {
       $('#finder').hidePopover();
-      const card = $('#results').querySelectorAll('article')[index];
-      card.scrollIntoView({block: 'center'});
-      card.querySelector('a').focus({preventScroll: true});
+      focusCard(index);
     };
     $('#matches').append(button);
   }
@@ -497,18 +626,48 @@ async function init() {
   const reachable = [...checks.values()].filter(check => ['Online', 'Blocked', 'Redirect'].includes(check.status));
   if (checks.size) $('#reachable').textContent = reachable.length + '/' + checks.size;
   $('#total').textContent = providers.length;
+  $('#cardlessTotal').textContent = providers.filter(needsNoCard).length;
   addFilter('');
   new Set(providers.map(p => p.group)).forEach(addFilter);
   $('#notice').hidden = true;
   render();
+  focusLinked();
+  openSharedComparison();
 }
 init().catch(error => {
   console.error(error);
   $('#notice').innerHTML = 'Directory unavailable. <a href="https://github.com/nuhmanpk/Awesome-Web-Hosting">Browse on GitHub</a>';
 });
 
-// Community totals are cached by the weekly wall update. The check can run
-// between updates, so fetch the latest completed run separately.
+// Invite makers of small hosting projects, once per visitor.
+const indiePanel = $('#indie');
+function inviteIndie() {
+  if (!read('indieInvite')) indiePanel.hidden = false;
+}
+function closeIndie() {
+  indiePanel.hidden = true;
+  store('indieInvite', 'seen');
+}
+$('#closeIndie').onclick = closeIndie;
+$('#indie a').onclick = closeIndie;
+$('#seeIndie').onclick = () => {
+  closeIndie();
+  history.replaceState(null, '', '#directory');
+  reset();
+  category = indieGroup;
+  render();
+  $('h2').focus({preventScroll: true});
+  $('h2').scrollIntoView({block: 'start'});
+};
+// Wait until someone is browsing, and leave visitors of a shared card alone.
+window.addEventListener('scroll', function browsing() {
+  const fourth = $('#results').children[3];
+  if (!fourth || fourth.getBoundingClientRect().top > window.innerHeight / 2) return;
+  window.removeEventListener('scroll', browsing);
+  if (!$('.linked')) inviteIndie();
+}, {passive: true});
+
+// Community totals are cached by the weekly wall update.
 async function communityStats() {
   const stats = JSON.parse(await load('assets/community.json'));
   for (const key of ['stars', 'contributors', 'visits']) {
@@ -518,12 +677,4 @@ async function communityStats() {
     number.title = 'As of ' + date;
   }
 }
-async function workflowStatus() {
-  const repo = 'https://api.github.com/repos/nuhmanpk/Awesome-Web-Hosting';
-  const runs = await load(repo + '/actions/workflows/update-status.yml/runs?branch=main&status=completed&per_page=1');
-  const result = JSON.parse(runs).workflow_runs[0].conclusion;
-  $('#workflow').textContent = result === 'success' ? 'Passing' : result.replaceAll('_', ' ');
-  $('#workflow').parentElement.classList.toggle('passing', result === 'success');
-}
 communityStats().catch(() => console.warn('Community totals unavailable'));
-workflowStatus().catch(() => { $('#workflow').textContent = 'View'; });

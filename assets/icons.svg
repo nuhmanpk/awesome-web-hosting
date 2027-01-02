@@ -123,4 +123,5 @@
 <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
 <symbol id="eye" viewBox="0 0 24 24"><path d="M1 12Q12-4 23 12 12 28 1 12Z"/><circle cx="12" cy="12" r="3.25"/></symbol>
 <symbol id="license" viewBox="0 0 24 24"><path d="M12 3v18m-5 0h10M3 7l9-2 9 2M5 7l-4 9q4 4 8 0L5 7m14 0-4 9q4 4 8 0l-4-9"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
 </svg>

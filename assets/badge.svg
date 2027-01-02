@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="202" height="36" viewBox="0 0 202 36" role="img" aria-label="Listed on Awesome Web Hosting">
+<path fill="#101e40" d="M2 0h198v2h2v32h-2v2H2v-2H0V2h2z"/>
+<path fill="#e0f1ff" d="M2 2h34v32H2z"/>
+<g transform="translate(7 6) scale(.75)"><path fill="#1261df" d="M3 2h26v3h3v21h-3v3H3v-3H0V5h3z"/><path fill="#fff" d="M8 9h3v6H8zm13 0h3v6h-3zM9 18h3v3h8v-3h3v3h-3v3h-8v-3H9z"/></g>
+<g fill="#fff" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif"><text x="46" y="14" font-size="9" fill="#a9d6ff" textLength="52">LISTED ON</text><text x="46" y="27" font-size="13" font-weight="700" textLength="144">Awesome Web Hosting</text></g>
+</svg>

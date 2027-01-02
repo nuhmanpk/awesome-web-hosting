@@ -1,0 +1,132 @@
+name: Build Provider Pages
+
+# Runs after the workflows that refresh the data, so it never races them.
+on:
+  workflow_run:
+    workflows:
+      - Update Counts
+      - Update Hosting Status
+    types:
+      - completed
+  push:
+    branches:
+      - main
+    paths:
+      - .github/scripts/build_pages.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: build-pages
+      cancel-in-progress: false
+    outputs:
+      new: ${{ steps.commit.outputs.new }}
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Build pages and sitemap
+        run: python3 .github/scripts/build_pages.py
+
+      - name: Commit pages
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A host sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Pages are already up to date."
+            exit 0
+          fi
+          new=$(git diff --cached --name-only --no-renames --diff-filter=A -- host | cut -d/ -f2 | paste -sd, -)
+          git commit -m "chore: update provider pages"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+
+  announce:
+    needs: build
+    if: needs.build.outputs.new != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout main with history
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Tell contributors their page is live
+        uses: actions/github-script@v7
+        env:
+          NEW_PAGES: ${{ needs.build.outputs.new }}
+        with:
+          script: |
+            const fs = require("fs");
+            const site = "https://nuhmanpk.github.io/awesome-web-hosting/";
+            const pages = process.env.NEW_PAGES.split(",");
+            if (pages.length > 10) {
+              core.notice(`${pages.length} new pages looks like a full rebuild, so nobody was notified.`);
+              return;
+            }
+
+            // Keep in sync with slug() in assets/site.js.
+            const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            const rows = [...fs.readFileSync("README.md", "utf8").matchAll(/^\| \[([^\]]+)\]\((https?:\/\/[^\s)]+)\) \|/gm)];
+
+            for (const page of pages) {
+              const row = rows.find(([, name]) => slug(name) === page);
+              if (!row) continue;
+              const [, name, url] = row;
+
+              // Find the merge that added this row, then its pull request.
+              const log = await exec.getExecOutput("git", [
+                "log", "-1", "--first-parent", "--format=%H", `-S[${name}](${url})`, "--", "README.md"
+              ]);
+              const sha = log.stdout.trim();
+              if (!sha) continue;
+              const {data: pulls} = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+                ...context.repo, commit_sha: sha
+              });
+              const pr = pulls.find(pull => pull.merged_at);
+              if (!pr || pr.user.type === "Bot" || pr.author_association === "OWNER") continue;
+
+              const address = `${site}host/${page}/`;
+              let live = false;
+              for (let attempt = 0; attempt < 30 && !live; attempt++) {
+                if (attempt) await new Promise(resolve => setTimeout(resolve, 20000));
+                live = await fetch(`${address}?check=${Date.now()}`).then(response => response.ok, () => false);
+              }
+              if (!live) {
+                core.warning(`${address} is not live yet, so #${pr.number} was not notified.`);
+                continue;
+              }
+
+              await github.rest.issues.createComment({
+                ...context.repo, issue_number: pr.number, body: [
+                  `@${pr.user.login}, your page is live! 🚀`, "",
+                  `**[${name} on Awesome Web Hosting](${address})**`, "",
+                  "If this is your project, you can show this badge on your site or README:", "",
+                  `[![Listed on Awesome Web Hosting](${site}assets/badge.svg)](${address})`, "",
+                  "```md",
+                  `[![Listed on Awesome Web Hosting](${site}assets/badge.svg)](${address})`,
+                  "```"
+                ].join("\n")
+              });
+            }

@@ -757,6 +757,16 @@ If your service has changed its pricing or free tier, provide the official prici
 
 ---
 
+# 🏷️ Show a Badge
+
+Listed here? You are welcome, but never required, to link back with this badge. Replace `your-service` with the name from your provider page link.
+
+```md
+[![Listed on Awesome Web Hosting](https://nuhmanpk.github.io/awesome-web-hosting/assets/badge.svg)](https://nuhmanpk.github.io/awesome-web-hosting/host/your-service/)
+```
+
+---
+
 # 🔐 Transparency
 
 This repository aims to remain useful and developer-focused.

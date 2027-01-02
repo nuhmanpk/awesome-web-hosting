@@ -1,0 +1,29 @@
+name: Report outdated listing
+description: A provider's free tier, link or description is no longer correct.
+title: "Outdated: "
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong?
+      options:
+        - Free tier limits changed
+        - No longer free
+        - Site is down or moved
+        - Wrong category or description
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should it say?
+      description: A link to the official pricing page helps us fix it quickly.
+    validations:
+      required: true

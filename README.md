@@ -264,6 +264,16 @@ Found a dead link or changed free tier? [Open an issue](https://github.com/nuhma
 
 Run a hosting platform with a **genuine free tier**? Open a [pull request](https://github.com/nuhmanpk/Awesome-Web-Hosting/pulls) or [email me](mailto:nuhmanpk7@gmail.com) about listings, updates or sponsorships. Paid-only, affiliate-only or misleading offers are not accepted.
 
+**Already listed?** Show this badge on your site or README:
+
+[![Listed on Awesome Web Hosting](assets/badge.svg)](https://nuhmanpk.github.io/awesome-web-hosting/)
+
+```md
+[![Listed on Awesome Web Hosting](https://nuhmanpk.github.io/awesome-web-hosting/assets/badge.svg)](https://nuhmanpk.github.io/awesome-web-hosting/host/your-service/)
+```
+
+Replace `your-service` with the name in your page's address, or use **Copy badge code** on [your provider page](https://nuhmanpk.github.io/awesome-web-hosting/).
+
 ## 💜 Contributors
 
 <a href="https://github.com/nuhmanpk/Awesome-Web-Hosting/graphs/contributors">
